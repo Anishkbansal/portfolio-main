@@ -1,0 +1,252 @@
+/* Invisible Trigger Zone on Left Boundary (Desktop Hover zone) */
+.left-hover-detector {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 25px;
+  height: 100vh;
+  z-index: 99;
+  background: transparent;
+}
+
+/* Spatial Left-Side Capsule Dock Theme Navigation */
+.spatial-nav {
+  position: fixed;
+  left: -70px;
+  top: 50%;
+  transform: translateY(-50%) perspective(1000px) rotateY(15deg);
+  transform-origin: left center;
+  width: 54px;
+  height: fit-content;
+  z-index: 100;
+
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), left 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+
+  /* Capsule glassmorphism styling */
+  background: rgba(14, 12, 22, 0.35);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 30px;
+  /* Long rounded capsule ends matching screenshot */
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 0.4rem;
+}
+
+.spatial-nav.open {
+  /* Swings forward and slides in detached from left boundary */
+  left: 16px;
+  transform: translateY(-50%) perspective(1000px) rotateY(0deg);
+}
+
+/* Theme Circles Layout */
+.theme-circles-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.circle-btn-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Circular button styling loading generated logo */
+.theme-circle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background-size: 65% 65%;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.theme-circle-btn:hover {
+  transform: scale(1.1);
+  border-color: var(--color-primary);
+  background-color: rgba(255, 117, 181, 0.15);
+  box-shadow: 0 0 15px rgba(255, 117, 181, 0.45), inset 0 0 6px rgba(255, 117, 181, 0.2);
+}
+
+.theme-circle-btn.active {
+  border-color: var(--color-primary);
+  background-color: rgba(255, 117, 181, 0.2);
+  box-shadow: 0 0 15px rgba(255, 117, 181, 0.5), inset 0 0 6px rgba(255, 117, 181, 0.3);
+  transform: scale(1.05);
+}
+
+/* Hover name tooltips floating next to circular buttons */
+.theme-tooltip {
+  position: absolute;
+  left: 64px;
+  /* Shifted right to float cleanly outside the narrow capsule dock */
+  top: 50%;
+  transform: translateY(-50%) translateX(-10px);
+  background: rgba(14, 12, 22, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  padding: 0.45rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.circle-btn-wrapper:hover .theme-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0px);
+}
+
+.active-theme-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: rgba(255, 117, 181, 0.08);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  align-self: flex-start;
+  border: 1px solid rgba(255, 117, 181, 0.15);
+}
+
+/* Theme Helper Guides */
+.theme-helper-guide {
+  margin-top: auto;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 1.25rem;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.theme-helper-guide p {
+  display: none;
+}
+
+.desktop-hint {
+  display: block !important;
+}
+
+/* Open drawer capsule offsets on mobile */
+@media (max-width: 768px) {
+  /* Mobile Swipe guidelines */
+  .desktop-hint {
+    display: none !important;
+  }
+
+  .mobile-hint {
+    display: block !important;
+  }
+
+  .spatial-nav {
+    width: 46px;
+    left: -60px;
+    padding: 1rem 0.3rem;
+  }
+
+  .spatial-nav.open {
+    left: 12px;
+    transform: translateY(-50%) perspective(1000px) rotateY(0deg);
+  }
+
+  .theme-circle-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .theme-tooltip {
+    left: 54px;
+  }
+}
+
+/* Floating Bouncing Theme Indicator (Rotated Vertical UI Guide) */
+.theme-floating-indicator {
+  position: fixed;
+  left: 20px;
+  /* Refined margin from the left border */
+  top: 50%;
+
+  /* Centers center-point on Y axis and rotates -90deg */
+  transform: translate(-50%, -50%) rotate(-90deg);
+  transform-origin: center;
+
+  z-index: 95;
+  pointer-events: none;
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18px;
+  color: rgba(255, 255, 255, 0.32);
+  /* Very subtle, low-opacity white */
+  text-shadow: none;
+  /* Removed heavy text-shadow glows */
+
+  /* Removed card borders, background, blur, and card shadow */
+  background: transparent;
+  border: none;
+  backdrop-filter: none;
+  box-shadow: none;
+
+  /* Horizontal bounce animation (local Y translation is horizontal screen shift) */
+  animation: bounce-vertical-indicator 2.2s infinite ease-in-out;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.theme-floating-indicator.hidden {
+  opacity: 0;
+  /* Slides out to the left when hidden */
+  transform: translate(-50%, -50%) rotate(-90deg) translateY(-20px);
+}
+
+@keyframes bounce-vertical-indicator {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(-90deg) translateY(0);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) rotate(-90deg) translateY(6px);
+    /* Bounces horizontally */
+  }
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .theme-floating-indicator {
+    left: 15px;
+    /* Margin from border on mobile */
+    font-size: 0.65rem;
+    animation: bounce-vertical-indicator-mobile 2.2s infinite ease-in-out;
+  }
+}
+
+@keyframes bounce-vertical-indicator-mobile {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(-90deg) translateY(0);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) rotate(-90deg) translateY(-6px);
+    /* Bounces screen-right pointing to swipe */
+  }
+}

@@ -1,0 +1,371 @@
+/* 100vh Sections (300vh total height) */
+.scroll-section {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.hero-section {
+  padding-top: 100px;
+}
+
+/* Premium Frosted Glass Cards */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 3rem;
+  max-width: 650px;
+  width: 100%;
+  box-shadow: var(--glass-shadow);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  pointer-events: auto;
+}
+
+.glass-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 45px rgba(255, 255, 255, 0.05);
+}
+
+.section-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--color-primary);
+  text-shadow: 0 0 10px var(--color-primary);
+  transition: color 0.4s ease;
+}
+
+.main-title {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #ffffff 30%, var(--color-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.main-subtitle {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.scroll-arrow {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  animation: pulse 1.8s infinite ease-in-out;
+  align-self: center;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Feature & Status layout style */
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.section-desc {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.spec-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.spec-grid li {
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 0.9rem;
+}
+
+/* Badges & Indicators */
+.server-status-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  align-self: flex-start;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(6px);
+  }
+}
+
+/* Responsive Overrides */
+@media (max-width: 900px) {
+  .hero-section {
+    padding-top: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 2.5rem;
+  }
+
+  .glass-card {
+    padding: 2rem;
+  }
+
+  .scroll-section {
+    padding: 1rem;
+  }
+}
+
+/* Theme-Specific Textbox Frames */
+
+/* 1. Theme Sakura - Sakura Tree Branch Frame (Hanging Sign Board) */
+.theme-sakura .glass-card {
+  border: 15px solid #3E2419; /* Extra thick rough cherry wood bark */
+  outline: 3px solid rgba(255, 183, 197, 0.95); /* Inner glowing outline */
+  outline-offset: -3px;
+  border-radius: 28px;
+  background: rgba(255, 238, 243, 0.22); /* Translucent soft cherry blossom background tint */
+  box-shadow: 0 15px 35px rgba(255, 117, 177, 0.25), inset 0 0 18px rgba(255, 255, 255, 0.25);
+  position: relative;
+  overflow: visible;
+  margin-top: 60px; /* Space to clear the hanging branch above */
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-sakura .glass-card:hover {
+  transform: translateY(-4px) rotate(0.8deg); /* Wobble sway on hover like a hanging sign */
+}
+
+/* Hanging branch with ropes */
+.theme-sakura .glass-card::before {
+  content: '';
+  position: absolute;
+  top: -85px; /* Center branch above the card */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 90px;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 60' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M10 20 C80 8 120 8 190 22' stroke='%233E2419' stroke-width='7' stroke-linecap='round'/><line x1='45' y1='18' x2='45' y2='60' stroke='%238c5d4d' stroke-width='3'/><circle cx='45' cy='18' r='3.5' fill='%232E1A12'/><line x1='155' y1='18' x2='155' y2='60' stroke='%238c5d4d' stroke-width='3'/><circle cx='155' cy='18' r='3.5' fill='%232E1A12'/><path d='M80 12 Q70 4 60 7 Q70 14 80 12' fill='%234F6F52'/><circle cx='120' cy='16' r='3' fill='%23FFB7C5'/></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* Branch foliage at bottom-right */
+.theme-sakura .glass-card::after {
+  content: '';
+  position: absolute;
+  bottom: -28px;
+  right: -28px;
+  width: 84px;
+  height: 84px;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 120 120' fill='none' xmlns='http://www.w3.org/2000/svg'><defs><radialGradient id='pet1' cx='50%25' cy='50%25' r='50%25'><stop offset='0%25' stop-color='%23FFF0F5'/><stop offset='65%25' stop-color='%23FFB7C5'/><stop offset='100%25' stop-color='%23E2738E'/></radialGradient></defs><path d='M10 110 C35 75 70 85 110 35 M40 80 C50 68 85 70 95 60' stroke='%235A3625' stroke-width='6.5' stroke-linecap='round'/><g transform='translate(100, 30)'><path d='M0 0 C-12 -18 12 -18 0 0' fill='url(%23pet1)'/><path d='M0 0 C18 -12 18 12 0 0' fill='url(%23pet1)'/><path d='M0 0 C12 18 -12 18 0 0' fill='url(%23pet1)'/><path d='M0 0 C-18 12 -18 -12 0 0' fill='url(%23pet1)'/><path d='M0 0 C-10 -15 -18 5 0 0' fill='url(%23pet1)'/><circle cx='0' cy='0' r='3.5' fill='%23FFEB3B'/></g><g transform='translate(55, 68)'><circle cx='0' cy='0' r='7' fill='url(%23pet1)'/><circle cx='0' cy='0' r='2' fill='%23FFEB3B'/></g></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* 2. Theme Forest (Jungle) - Dark Oak Wood Frame (Hanging Vine Sign) */
+.theme-jungle .glass-card {
+  border: 18px solid #160D07; /* Super thick forest dark oak timber frame */
+  outline: 3px solid #3A2315; /* Outer timber bevel highlight */
+  outline-offset: -3px;
+  border-radius: 12px; /* Square carpentry joins */
+  background: rgba(8, 17, 12, 0.54); /* Dark moss green glass backdrop */
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.9), 0 20px 50px rgba(0, 0, 0, 0.85);
+  position: relative;
+  overflow: visible;
+  margin-top: 60px; /* Space to clear branch */
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-jungle .glass-card:hover {
+  transform: translateY(-4px) rotate(-0.8deg); /* Sway rotation on hover */
+}
+
+/* Hanging oak branch with vines */
+.theme-jungle .glass-card::before {
+  content: '';
+  position: absolute;
+  top: -85px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 90px;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 60' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M10 20 C70 8 130 8 190 20' stroke='%231A0F08' stroke-width='8.5' stroke-linecap='round'/><path d='M45 16 Q36 35 45 60' stroke='%2327AE60' stroke-width='3.2' fill='none'/><path d='M155 16 Q164 35 155 60' stroke='%2327AE60' stroke-width='3.2' fill='none'/><circle cx='45' cy='25' r='3.5' fill='%231E8449'/><circle cx='155' cy='35' r='3.5' fill='%231E8449'/></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* Leaf cluster at bottom-left */
+.theme-jungle .glass-card::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: -20px;
+  width: 65px;
+  height: 65px;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='lfGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%2382CD47'/><stop offset='60%25' stop-color='%23379237'/><stop offset='100%25' stop-color='%231A5F1A'/></linearGradient></defs><path d='M10 90 L90 10' stroke='%2327140B' stroke-width='6' stroke-linecap='round'/><path d='M45 45 C35 25 15 25 15 45 C15 55 25 60 30 75 C45 68 50 60 45 45 Z' fill='url(%23lfGrad)' stroke='%230F3D0F' stroke-width='1.5'/><path d='M18 40 L38 60' stroke='%230F3D0F' stroke-width='1.2'/><path d='M55 55 C65 35 85 35 85 55 C85 65 75 70 70 85 C55 78 50 70 55 55 Z' fill='url(%23lfGrad)' stroke='%230F3D0F' stroke-width='1.5'/><path d='M62 60 L82 80' stroke='%230F3D0F' stroke-width='1.2'/></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* 3. Theme Celestial Heaven - Cotton Clouds Frame */
+.theme-heaven .glass-card {
+  border: 4px solid rgba(255, 255, 255, 0.45);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.22); /* Warm, cloud-like translucent window */
+  backdrop-filter: blur(14px);
+  /* Make a soft fluffy cloud frame using box-shadow */
+  box-shadow: 
+    0 0 0 6px rgba(255, 255, 255, 0.5), /* inner glow cloud edge */
+    0 0 25px 8px rgba(255, 255, 255, 0.75), /* main fluffy cloud glow */
+    0 8px 30px rgba(176, 196, 222, 0.25), /* cloud depth drop shadow */
+    inset 0 0 18px rgba(255, 255, 255, 0.4);
+  position: relative;
+  overflow: visible;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.theme-heaven .glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 0 0 8px rgba(255, 255, 255, 0.65), 
+    0 0 35px 12px rgba(255, 255, 255, 0.9), 
+    0 12px 35px rgba(176, 196, 222, 0.35), 
+    inset 0 0 22px rgba(255, 255, 255, 0.5);
+}
+
+.theme-heaven .glass-card::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: -35px;
+  width: 90px;
+  height: 70px;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 100 70' fill='none' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='cGrad' x1='0%25' y1='0%25' x2='0%25' y2='100%25'><stop offset='0%25' stop-color='%23FFFFFF'/><stop offset='60%25' stop-color='%23F2F6FC'/><stop offset='100%25' stop-color='%23D4E3FC'/></linearGradient><filter id='sh' x='-20%25' y='-20%25' width='140%25' height='140%25'><feDropShadow dx='0' dy='3' stdDeviation='4' flood-color='%23B0C4DE' flood-opacity='0.45'/></filter></defs><path d='M25 50 C18 50 12 44 12 36 C12 28 20 22 28 22 C32 12 45 8 55 14 C62 8 75 10 80 18 C88 15 95 22 93 30 C98 35 96 45 88 47 L25 47 Z' fill='url(%23cGrad)' filter='url(%23sh)'/><path d='M35 55 C30 55 26 51 26 45 C26 39 32 35 38 35 C41 27 50 24 58 29 C63 24 72 26 76 32 C82 30 87 35 85 41 C89 45 87 52 81 53 L35 53 Z' fill='%23FFFFFF' opacity='0.85'/></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.theme-heaven .glass-card::after {
+  content: '';
+  position: absolute;
+  bottom: -30px;
+  right: -35px;
+  width: 90px;
+  height: 70px;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 100 70' fill='none' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='cGrad' x1='0%25' y1='0%25' x2='0%25' y2='100%25'><stop offset='0%25' stop-color='%23FFFFFF'/><stop offset='60%25' stop-color='%23F2F6FC'/><stop offset='100%25' stop-color='%23D4E3FC'/></linearGradient><filter id='sh' x='-20%25' y='-20%25' width='140%25' height='140%25'><feDropShadow dx='0' dy='3' stdDeviation='4' flood-color='%23B0C4DE' flood-opacity='0.45'/></filter></defs><path d='M25 50 C18 50 12 44 12 36 C12 28 20 22 28 22 C32 12 45 8 55 14 C62 8 75 10 80 18 C88 15 95 22 93 30 C98 35 96 45 88 47 L25 47 Z' fill='url(%23cGrad)' filter='url(%23sh)'/><path d='M35 55 C30 55 26 51 26 45 C26 39 32 35 38 35 C41 27 50 24 58 29 C63 24 72 26 76 32 C82 30 87 35 85 41 C89 45 87 52 81 53 L35 53 Z' fill='%23FFFFFF' opacity='0.85'/></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 2;
+  transform: scaleX(-1) scaleY(-1);
+}
+
+/* 4. Theme Cosmic Glass (Space) - Serious Dark Monochrome Jarvis Panel */
+.theme-space .glass-card {
+  border: 12px solid #06070B; /* Extra thick absolute black frame */
+  outline: 2px solid rgba(229, 231, 235, 0.35); /* Glowing silver laser bezel */
+  outline-offset: -3.5px;
+  border-radius: 8px;
+  background: rgba(6, 7, 11, 0.96); /* Flat plane pitch-black backing */
+  
+  /* Cyber tech grid backing pattern overlay */
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.12), inset 0 0 15px rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: visible;
+}
+
+.theme-space .glass-card::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 58px;
+  height: 58px;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 120 120' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M5 45 L5 5 L45 5' stroke='%23E5E7EB' stroke-width='2.5'/><line x1='5' y1='55' x2='5' y2='95' stroke='%23E5E7EB' stroke-width='1.5' stroke-dasharray='4,4'/><circle cx='25' cy='25' r='3.5' fill='%239CA3AF'/><path d='M12 25 L38 25 M25 12 L25 38' stroke='%23E5E7EB' stroke-width='1'/><text x='15' y='65' fill='%23E5E7EB' font-family='monospace' font-size='9' font-weight='bold' opacity='0.75'>GRID_OK</text></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.theme-space .glass-card::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  width: 58px;
+  height: 58px;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 120 120' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M5 45 L5 5 L45 5' stroke='%23E5E7EB' stroke-width='2.5'/><line x1='5' y1='55' x2='5' y2='95' stroke='%23E5E7EB' stroke-width='1.5' stroke-dasharray='4,4'/><circle cx='25' cy='25' r='3.5' fill='%239CA3AF'/><path d='M12 25 L38 25 M25 12 L25 38' stroke='%23E5E7EB' stroke-width='1'/><text x='15' y='65' fill='%23E5E7EB' font-family='monospace' font-size='9' font-weight='bold' opacity='0.75'>GRID_OK</text></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  transform: rotate(180deg);
+  pointer-events: none;
+}
+
+/* Custom Jarvis typography and specs boxes in space theme */
+.theme-space .glass-card .main-title,
+.theme-space .glass-card .section-title {
+  font-family: 'Courier New', Courier, monospace;
+  letter-spacing: 0.05em;
+  color: #E5E7EB;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
+  background: none;
+  -webkit-text-fill-color: initial;
+}
+
+.theme-space .glass-card li {
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  color: #E5E7EB !important;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.04);
+}
+
+
+
+
+

@@ -1,0 +1,62 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sakuraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE5EC"/>
+      <stop offset="50%" stop-color="#FF75B5"/>
+      <stop offset="100%" stop-color="#E05297"/>
+    </linearGradient>
+    <filter id="drop-shadow">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#drop-shadow)">
+    <!-- Petal 1: Top (rotated 0deg) -->
+    <path d="M50 50 C44 32 32 20 44 14 C47 12 50 16 50 16 C50 16 53 12 56 14 C68 20 56 32 50 50 Z" fill="url(#sakuraGrad)"/>
+    <!-- Petal 2: Right Top (rotated 72deg) -->
+    <path d="M50 50 C62 37 77 34 81 44 C82 48 77 50 77 50 C77 50 82 52 81 56 C77 66 62 63 50 50 Z" fill="url(#sakuraGrad)" transform="rotate(72 50 50)"/>
+    <!-- Petal 3: Right Bottom (rotated 144deg) -->
+    <path d="M50 50 C62 37 77 34 81 44 C82 48 77 50 77 50 C77 50 82 52 81 56 C77 66 62 63 50 50 Z" fill="url(#sakuraGrad)" transform="rotate(144 50 50)"/>
+    <!-- Petal 4: Left Bottom (rotated 216deg) -->
+    <path d="M50 50 C62 37 77 34 81 44 C82 48 77 50 77 50 C77 50 82 52 81 56 C77 66 62 63 50 50 Z" fill="url(#sakuraGrad)" transform="rotate(216 50 50)"/>
+    <!-- Petal 5: Left Top (rotated 288deg) -->
+    <path d="M50 50 C62 37 77 34 81 44 C82 48 77 50 77 50 C77 50 82 52 81 56 C77 66 62 63 50 50 Z" fill="url(#sakuraGrad)" transform="rotate(288 50 50)"/>
+    
+    <!-- Flower Center Stamens -->
+    <g stroke="#FFF" stroke-width="0.8" opacity="0.85" stroke-linecap="round">
+      <line x1="50" y1="50" x2="50" y2="38" />
+      <line x1="50" y1="50" x2="61" y2="42" />
+      <line x1="50" y1="50" x2="57" y2="59" />
+      <line x1="50" y1="50" x2="43" y2="59" />
+      <line x1="50" y1="50" x2="39" y2="42" />
+
+      <!-- Side branches -->
+      <line x1="50" y1="50" x2="46" y2="40" />
+      <line x1="50" y1="50" x2="54" y2="40" />
+      <line x1="50" y1="50" x2="58" y2="48" />
+      <line x1="50" y1="50" x2="58" y2="52" />
+      <line x1="50" y1="50" x2="50" y2="60" />
+      <line x1="50" y1="50" x2="42" y2="52" />
+      <line x1="50" y1="50" x2="42" y2="48" />
+    </g>
+
+    <!-- Pistil center dots (Gold/Amber) -->
+    <circle cx="50" cy="37" r="1.2" fill="#FFB84D" />
+    <circle cx="62" cy="41" r="1.2" fill="#FFB84D" />
+    <circle cx="58" cy="60" r="1.2" fill="#FFB84D" />
+    <circle cx="42" cy="60" r="1.2" fill="#FFB84D" />
+    <circle cx="38" cy="41" r="1.2" fill="#FFB84D" />
+    
+    <circle cx="45.5" cy="39" r="1" fill="#FFB84D" />
+    <circle cx="54.5" cy="39" r="1" fill="#FFB84D" />
+    <circle cx="59" cy="47.5" r="1" fill="#FFB84D" />
+    <circle cx="59" cy="52.5" r="1" fill="#FFB84D" />
+    <circle cx="50" cy="61.2" r="1" fill="#FFB84D" />
+    <circle cx="41" cy="52.5" r="1" fill="#FFB84D" />
+    <circle cx="41" cy="47.5" r="1" fill="#FFB84D" />
+
+    <!-- Center core glow -->
+    <circle cx="50" cy="50" r="4.5" fill="#FFE5EC" />
+    <circle cx="50" cy="50" r="2.5" fill="#FFF" />
+  </g>
+</svg>

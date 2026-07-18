@@ -1,0 +1,26 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="spaceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F5FF"/>
+      <stop offset="50%" stop-color="#A084E8"/>
+      <stop offset="100%" stop-color="#FF007F"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Cosmic Planet & Ring -->
+  <g filter="url(#glow)">
+    <ellipse cx="50" cy="50" rx="32" ry="10" fill="none" stroke="url(#spaceGrad)" stroke-width="2.5" transform="rotate(-20 50 50)"/>
+    <circle cx="50" cy="50" r="16" fill="url(#spaceGrad)"/>
+    <!-- Tiny Stars -->
+    <circle cx="25" cy="25" r="1.2" fill="#FFFFFF"/>
+    <circle cx="75" cy="75" r="1.2" fill="#FFFFFF"/>
+    <circle cx="78" cy="28" r="1.5" fill="#00F5FF"/>
+    <circle cx="20" cy="70" r="1" fill="#FF007F"/>
+  </g>
+</svg>
